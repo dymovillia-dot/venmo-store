@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090811">
+  <title>Venmo Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#">VENMO<span>STORE</span></a>
+    <div class="header-actions">
+      <select id="language" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="uk">UA</option>
+        <option value="ru">RU</option>
+      </select>
+      <button id="cartButton" class="cart-button">
+        Cart <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR DIGITAL WORLD</p>
+      <h1 id="heroTitle">Discover your next digital experience.</h1>
+      <p id="heroText">Premium digital products and services in one place.</p>
+      <a class="primary-button" href="#products" id="exploreButton">Explore store</a>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">COLLECTION</p>
+      <h2 id="categoryTitle">Explore categories</h2>
+      <div class="category-grid">
+        <button class="category-card" data-category="products">
+          <span>✦</span>
+          <strong id="digitalProducts">Digital products</strong>
+          <small id="productsDescription">Ready-to-use digital goods</small>
+        </button>
+        <button class="category-card" data-category="services">
+          <span>◇</span>
+          <strong id="digitalServices">Digital services</strong>
+          <small id="servicesDescription">Services made for you</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <p class="eyebrow">HANDPICKED FOR YOU</p>
+      <h2 id="featuredTitle">Featured collection</h2>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section class="support">
+      <h2 id="supportTitle">Need assistance?</h2>
+      <p id="supportText">Our support team is ready to help.</p>
+      <a href="https://t.me/" target="_blank" rel="noopener" class="support-link" id="supportLink">Contact support ↗</a>
+    </section>
+  </main>
+
+  <footer>© 2026 VENMO STORE · DIGITAL MARKETPLACE</footer>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2 id="cartTitle">Your cart</h2>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <span id="subtotalLabel">Subtotal</span>
+      <strong id="subtotal">$0.00</strong>
+    </div>
+    <button class="primary-button checkout-button" id="checkoutButton">Continue</button>
+    <p class="cart-note" id="cartNote">Demo store: orders are not processed yet.</p>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
