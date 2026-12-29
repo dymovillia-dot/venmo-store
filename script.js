@@ -1,18 +1,20 @@
 
+ 
+   
 const products = [
   {
     id: 1,
-    name: "Digital Starter Pack",
-    description: "A collection of useful digital resources.",
-    price: 9.99,
+    name: "Wallpaper Collection",
+    description: "A collection of premium digital wallpapers.",
+    price: 4.99,
     category: "products",
     icon: "✦"
   },
   {
     id: 2,
     name: "Premium Templates",
-    description: "Modern templates for your projects.",
-    price: 14.99,
+    description: "Modern templates for your personal projects.",
+    price: 8.99,
     category: "products",
     icon: "◇"
   },
@@ -20,11 +22,13 @@ const products = [
     id: 3,
     name: "Design Service",
     description: "Personalized digital design assistance.",
-    price: 24.99,
+    price: 14.99,
     category: "services",
     icon: "✧"
   }
 ];
+
+const BOT_USERNAME = "VenmoStoreOfficialBot";
 
 const translations = {
   en: {
@@ -42,13 +46,13 @@ const translations = {
     supportLink: "Contact support ↗",
     cartTitle: "Your cart",
     subtotalLabel: "Subtotal",
-    checkoutButton: "Continue",
-    cartNote: "Demo store: orders are not processed yet.",
+    checkoutButton: "Send order request",
+    cartNote: "Payment and order confirmation are handled manually.",
     add: "Add",
     empty: "Your cart is empty.",
     remove: "Remove",
     added: "Added to cart!",
-    demo: "This is a demo. Real orders and payments are not connected yet."
+    demo: "Your cart is empty."
   },
 
   uk: {
@@ -66,13 +70,13 @@ const translations = {
     supportLink: "Зв'язатися ↗",
     cartTitle: "Ваш кошик",
     subtotalLabel: "Разом",
-    checkoutButton: "Продовжити",
-    cartNote: "Демо-магазин: замовлення ще не обробляються.",
+    checkoutButton: "Надіслати заявку",
+    cartNote: "Оплата та підтвердження замовлення здійснюються вручну.",
     add: "Додати",
     empty: "Ваш кошик порожній.",
     remove: "Видалити",
     added: "Додано до кошика!",
-    demo: "Це демоверсія. Реальні замовлення та оплата ще не підключені."
+    demo: "Ваш кошик порожній."
   },
 
   ru: {
@@ -90,13 +94,13 @@ const translations = {
     supportLink: "Связаться с нами ↗",
     cartTitle: "Твоя корзина",
     subtotalLabel: "Итого",
-    checkoutButton: "Продолжить",
-    cartNote: "Демо-магазин: заказы пока не обрабатываются.",
+    checkoutButton: "Отправить заявку",
+    cartNote: "Оплата и подтверждение заказа выполняются вручную.",
     add: "Добавить",
     empty: "Корзина пока пустая.",
     remove: "Удалить",
     added: "Добавлено в корзину!",
-    demo: "Это демонстрация. Реальные заказы и оплата пока не подключены."
+    demo: "Твоя корзина пока пустая."
   }
 };
 
@@ -123,16 +127,13 @@ function renderProducts() {
   $("productGrid").innerHTML = list.map(product => `
     <article class="product-card">
       <div class="product-art">${product.icon}</div>
-
       <div class="product-info">
         <h3>${product.name}</h3>
         <p>${product.description}</p>
-
         <div class="product-bottom">
           <span class="product-price">
             $${product.price.toFixed(2)}
           </span>
-
           <button class="add-button" data-add="${product.id}">
             ${translations[currentLanguage].add}
           </button>
@@ -157,7 +158,6 @@ function renderCart() {
           <strong>${item.name}</strong>
           <p>$${item.price.toFixed(2)} × ${item.quantity}</p>
         </div>
-
         <button class="remove-button" data-remove="${item.id}">
           ${t.remove}
         </button>
@@ -187,7 +187,6 @@ function changeLanguage(language) {
 
 function addToCart(id) {
   const product = products.find(p => p.id === id);
-
   if (!product) return;
 
   const existing = cart.find(item => item.id === id);
@@ -217,9 +216,25 @@ function closeCart() {
   $("backdrop").classList.remove("show");
 }
 
+function sendOrder() {
+  if (cart.length === 0) {
+    showToast(translations[currentLanguage].demo);
+    return;
+  }
+
+  const items = cart
+    .map(item => `${item.id}x${item.quantity}`)
+    .join("_");
+
+  const startPayload = `cart_${items}`;
+  const telegramUrl =
+    `https://t.me/${BOT_USERNAME}?start=${startPayload}`;
+
+  window.open(telegramUrl, "_blank");
+}
+
 $("productGrid").addEventListener("click", event => {
   const button = event.target.closest("[data-add]");
-
   if (button) {
     addToCart(Number(button.dataset.add));
   }
@@ -227,7 +242,6 @@ $("productGrid").addEventListener("click", event => {
 
 $("cartItems").addEventListener("click", event => {
   const button = event.target.closest("[data-remove]");
-
   if (button) {
     removeFromCart(Number(button.dataset.remove));
   }
@@ -252,9 +266,13 @@ document.querySelectorAll(".category-card").forEach(button => {
   });
 });
 
-$("checkoutButton").addEventListener("click", () => {
-  showToast(translations[currentLanguage].demo);
-});
+$("checkoutButton").addEventListener("click", sendOrder);
+
+const supportLink = $("supportLink");
+supportLink.href =
+  `https://t.me/${BOT_USERNAME}?start=support`;
+supportLink.target = "_blank";
+supportLink.rel = "noopener";
 
 renderProducts();
 renderCart();
