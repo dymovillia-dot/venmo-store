@@ -47,99 +47,79 @@ const products = [
 
 const translations = {
   en: {
-    heroTitle: "Premium Digital Store",
-    heroText: "Discover our products and services.",
-    exploreButton: "Explore Store",
-    categoryTitle: "Our Collection",
-    productsDescription: "Choose the package that suits you.",
-    digitalProducts: "Our Products",
-    digitalServices: "Services",
-    servicesDescription: "Professional assistance and consultation.",
-    supportTitle: "Need Help?",
-    supportText: "Contact our support team if you have questions.",
-    supportButton: "Contact Support",
-    cartTitle: "Your Cart",
+    heroTitle: "Discover your next digital experience.",
+    heroText: "Premium digital products and services in one place.",
+    exploreButton: "Explore store",
+    categoryTitle: "Explore categories",
+    digitalProducts: "Digital products",
+    productsDescription: "Ready-to-use digital goods",
+    digitalServices: "Digital services",
+    servicesDescription: "Services made for you",
+    supportTitle: "Need assistance?",
+    supportText: "Our support team is ready to help.",
+    cartTitle: "Your cart",
     subtotalLabel: "Subtotal",
-    checkoutButton: "Send Order Request",
-    cartNote: "The administrator will contact you to discuss your order and payment.",
-    emptyCart: "Your cart is empty.",
-    addButton: "Add to Cart",
+    checkoutButton: "Send order request",
+    cartNote: "Payment and order confirmation are handled manually.",
+    addButton: "Add to cart",
     removeButton: "Remove",
-    added: "Added to cart",
-    removed: "Removed from cart",
+    emptyCart: "Your cart is empty.",
+    usernameError: "Enter your Telegram username.",
     emptyError: "Your cart is empty.",
-    usernameError: "Please enter your Telegram username.",
-    sending: "Sending...",
     success: "Your order request has been sent!",
     error: "Could not send your order. Please try again.",
-    quantity: "Quantity",
-    contactLabel: "Your Telegram username",
-    contactPlaceholder: "@username",
-    disclaimer: "Consultation only. No account sales, account transfers, or access to another person's financial account. Venmo is not affiliated with this store."
+    sending: "Sending...",
+    disclaimer: "Consultation only. No account sales or account transfers. Venmo is not affiliated with this store."
   },
-
   uk: {
-    heroTitle: "Преміальний цифровий магазин",
-    heroText: "Відкрийте для себе наші товари та послуги.",
+    heroTitle: "Відкрийте для себе новий цифровий досвід.",
+    heroText: "Цифрові товари та послуги в одному місці.",
     exploreButton: "Переглянути магазин",
-    categoryTitle: "Наша колекція",
-    productsDescription: "Оберіть пакет, який вам підходить.",
-    digitalProducts: "Наші товари",
-    digitalServices: "Послуги",
-    servicesDescription: "Професійна допомога та консультації.",
+    categoryTitle: "Наші категорії",
+    digitalProducts: "Цифрові товари",
+    productsDescription: "Готові цифрові продукти",
+    digitalServices: "Цифрові послуги",
+    servicesDescription: "Послуги для вас",
     supportTitle: "Потрібна допомога?",
-    supportText: "Зв'яжіться з підтримкою, якщо маєте запитання.",
-    supportButton: "Зв'язатися з підтримкою",
+    supportText: "Наша команда підтримки готова допомогти.",
     cartTitle: "Ваш кошик",
     subtotalLabel: "Разом",
     checkoutButton: "Надіслати заявку",
-    cartNote: "Адміністратор зв'яжеться з вами для обговорення замовлення та оплати.",
-    emptyCart: "Ваш кошик порожній.",
+    cartNote: "Оплата та підтвердження замовлення здійснюються вручну.",
     addButton: "Додати",
     removeButton: "Видалити",
-    added: "Додано до кошика",
-    removed: "Видалено з кошика",
-    emptyError: "Ваш кошик порожній.",
+    emptyCart: "Ваш кошик порожній.",
     usernameError: "Введіть свій Telegram username.",
-    sending: "Надсилання...",
+    emptyError: "Ваш кошик порожній.",
     success: "Вашу заявку надіслано!",
     error: "Не вдалося надіслати заявку. Спробуйте ще раз.",
-    quantity: "Кількість",
-    contactLabel: "Ваш Telegram username",
-    contactPlaceholder: "@username",
-    disclaimer: "Лише консультації. Продаж і передача акаунтів або доступу до чужих фінансових рахунків не здійснюються. Магазин не пов'язаний із Venmo."
+    sending: "Надсилання...",
+    disclaimer: "Лише консультації. Продаж та передача акаунтів не здійснюються. Магазин не пов'язаний із Venmo."
   },
-
   ru: {
-    heroTitle: "Премиальный цифровой магазин",
-    heroText: "Откройте для себя наши товары и услуги.",
+    heroTitle: "Откройте для себя новый цифровой опыт.",
+    heroText: "Цифровые товары и услуги в одном месте.",
     exploreButton: "Перейти в магазин",
-    categoryTitle: "Наша коллекция",
-    productsDescription: "Выберите подходящий пакет.",
-    digitalProducts: "Наши товары",
-    digitalServices: "Услуги",
-    servicesDescription: "Профессиональная помощь и консультации.",
+    categoryTitle: "Наши категории",
+    digitalProducts: "Цифровые товары",
+    productsDescription: "Готовые цифровые продукты",
+    digitalServices: "Цифровые услуги",
+    servicesDescription: "Услуги для вас",
     supportTitle: "Нужна помощь?",
-    supportText: "Свяжитесь с поддержкой, если у вас есть вопросы.",
-    supportButton: "Связаться с поддержкой",
+    supportText: "Наша команда поддержки готова помочь.",
     cartTitle: "Ваша корзина",
     subtotalLabel: "Итого",
     checkoutButton: "Отправить заявку",
-    cartNote: "Администратор свяжется с вами для обсуждения заказа и оплаты.",
-    emptyCart: "Ваша корзина пуста.",
+    cartNote: "Оплата и подтверждение заказа осуществляются вручную.",
     addButton: "Добавить",
     removeButton: "Удалить",
-    added: "Добавлено в корзину",
-    removed: "Удалено из корзины",
-    emptyError: "Ваша корзина пуста.",
+    emptyCart: "Ваша корзина пуста.",
     usernameError: "Введите свой Telegram username.",
-    sending: "Отправка...",
+    emptyError: "Ваша корзина пуста.",
     success: "Ваша заявка отправлена!",
     error: "Не удалось отправить заявку. Попробуйте ещё раз.",
-    quantity: "Количество",
-    contactLabel: "Ваш Telegram username",
-    contactPlaceholder: "@username",
-    disclaimer: "Только консультации. Продажа и передача аккаунтов или доступа к чужим финансовым счетам не осуществляется. Магазин не связан с Venmo."
+    sending: "Отправка...",
+    disclaimer: "Только консультации. Продажа и передача аккаунтов не осуществляются. Магазин не связан с Venmo."
   }
 };
 
@@ -147,7 +127,7 @@ let currentLanguage = "en";
 let currentCategory = "all";
 let cart = [];
 
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 function money(value) {
   return "$" + Number(value).toFixed(2);
@@ -176,50 +156,24 @@ function showToast(message) {
   }, 2500);
 }
 
-function changeLanguage(language) {
-  if (!translations[language]) return;
-
-  currentLanguage = language;
-  const t = translations[language];
-
-  Object.keys(t).forEach(key => {
-    const element = $(key);
-    if (element && !["contactPlaceholder"].includes(key)) {
-      element.textContent = t[key];
-    }
-  });
-
-  const languageSelect = $("language");
-  if (languageSelect) languageSelect.value = language;
-
-  const usernameInput = $("telegramUsername");
-  if (usernameInput) {
-    usernameInput.placeholder = t.contactPlaceholder;
-  }
-
-  renderProducts();
-  renderCart();
-}
-
 function renderProducts() {
   const grid = $("productGrid");
   if (!grid) return;
 
   const t = translations[currentLanguage];
 
-  const visibleProducts = products.filter(product => {
-    return currentCategory === "all" ||
-      product.category === currentCategory;
-  });
+  const visible = products.filter(product =>
+    currentCategory === "all" ||
+    product.category === currentCategory
+  );
 
-  grid.innerHTML = visibleProducts.map(product => `
+  grid.innerHTML = visible.map(product => `
     <article class="product-card">
-      <div class="product-image">
+      <div class="product-art">
         <img
           src="${escapeHTML(product.image)}"
           alt="${escapeHTML(product.name)}"
           loading="lazy"
-          onerror="this.style.display='none'"
         >
       </div>
 
@@ -228,70 +182,21 @@ function renderProducts() {
         <p>${escapeHTML(product.description)}</p>
 
         <div class="product-bottom">
-          <strong>${money(product.price)}</strong>
-
+          <span class="product-price">${money(product.price)}</span>
           <button
-            class="add-btn"
+            class="add-button"
             type="button"
             data-add="${product.id}"
-          >
-            ${t.addButton}
-          </button>
+          >${t.addButton}</button>
         </div>
       </div>
     </article>
   `).join("");
 }
 
-function addToCart(id) {
-  const product = products.find(item => item.id === Number(id));
-  if (!product) return;
-
-  const existing = cart.find(item => item.id === product.id);
-
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({
-      id: product.id,
-      quantity: 1
-    });
-  }
-
-  renderCart();
-  showToast(translations[currentLanguage].added);
-}
-
-function removeFromCart(id) {
-  cart = cart.filter(item => item.id !== Number(id));
-  renderCart();
-  showToast(translations[currentLanguage].removed);
-}
-
-function updateQuantity(id, change) {
-  const item = cart.find(entry => entry.id === Number(id));
-  if (!item) return;
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    removeFromCart(id);
-    return;
-  }
-
-  renderCart();
-}
-
-function getCartTotal() {
-  return cart.reduce((total, item) => {
-    const product = products.find(p => p.id === item.id);
-    return total + (product ? product.price * item.quantity : 0);
-  }, 0);
-}
-
 function renderCart() {
   const t = translations[currentLanguage];
-  const cartItems = $("cartItems");
+  const container = $("cartItems");
 
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -299,28 +204,27 @@ function renderCart() {
     $("cartCount").textContent = count;
   }
 
-  if (cartItems) {
-    if (cart.length === 0) {
-      cartItems.innerHTML = `<p class="empty-cart">${t.emptyCart}</p>`;
+  if (container) {
+    if (!cart.length) {
+      container.innerHTML = `<p>${t.emptyCart}</p>`;
     } else {
-      cartItems.innerHTML = cart.map(item => {
+      container.innerHTML = cart.map(item => {
         const product = products.find(p => p.id === item.id);
         if (!product) return "";
 
         return `
           <div class="cart-item">
-            <div class="cart-item-info">
+            <div>
               <strong>${escapeHTML(product.name)}</strong>
-              <span>${money(product.price)} × ${item.quantity}</span>
+              <p>${money(product.price)} × ${item.quantity}</p>
             </div>
 
-            <div class="cart-item-actions">
+            <div>
               <button type="button" data-minus="${item.id}">−</button>
               <span>${item.quantity}</span>
               <button type="button" data-plus="${item.id}">+</button>
-              <button type="button" data-remove="${item.id}">
-                ${t.removeButton}
-              </button>
+              <button class="remove-button" type="button"
+                data-remove="${item.id}">${t.removeButton}</button>
             </div>
           </div>
         `;
@@ -329,8 +233,42 @@ function renderCart() {
   }
 
   if ($("subtotal")) {
-    $("subtotal").textContent = money(getCartTotal());
+    $("subtotal").textContent = money(
+      cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.quantity : 0);
+      }, 0)
+    );
   }
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === Number(id));
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === product.id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({ id: product.id, quantity: 1 });
+  }
+
+  renderCart();
+  showToast(translations[currentLanguage].addButton);
+}
+
+function updateQuantity(id, change) {
+  const item = cart.find(p => p.id === Number(id));
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== Number(id));
+  }
+
+  renderCart();
 }
 
 function openCart() {
@@ -343,59 +281,59 @@ function closeCart() {
   $("backdrop")?.classList.remove("show");
 }
 
+function changeLanguage(language) {
+  if (!translations[language]) return;
+
+  currentLanguage = language;
+  const t = translations[language];
+
+  Object.entries(t).forEach(([id, value]) => {
+    const element = $(id);
+    if (element) element.textContent = value;
+  });
+
+  if ($("telegramUsername")) {
+    $("telegramUsername").placeholder = "@username";
+  }
+
+  renderProducts();
+  renderCart();
+}
+
 async function sendOrder() {
   const t = translations[currentLanguage];
 
-  if (cart.length === 0) {
+  if (!cart.length) {
     showToast(t.emptyError);
     return;
   }
 
-  const usernameInput = $("telegramUsername");
-  const username = usernameInput
-    ? usernameInput.value.trim()
-    : "";
+  const input = $("telegramUsername");
+  const username = input?.value.trim();
 
   if (!username) {
     showToast(t.usernameError);
-    usernameInput?.focus();
+    input?.focus();
     return;
   }
 
-  const checkoutButton = $("checkoutButton");
-
-  if (checkoutButton) {
-    checkoutButton.disabled = true;
-    checkoutButton.textContent = t.sending;
+  const button = $("checkoutButton");
+  if (button) {
+    button.disabled = true;
+    button.textContent = t.sending;
   }
-
-  const orderItems = cart.map(item => {
-    const product = products.find(p => p.id === item.id);
-
-    return {
-      id: item.id,
-      name: product.name,
-      price: product.price,
-      quantity: item.quantity,
-      subtotal: product.price * item.quantity
-    };
-  });
-
-  const order = {
-    username,
-    currency: "USD",
-    items: orderItems,
-    total: getCartTotal(),
-    createdAt: new Date().toISOString()
-  };
 
   try {
     const response = await fetch(ORDER_API, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(order)
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username,
+        items: cart.map(item => ({
+          id: item.id,
+          quantity: item.quantity
+        }))
+      })
     });
 
     const result = await response.json();
@@ -407,23 +345,22 @@ async function sendOrder() {
     cart = [];
     renderCart();
     closeCart();
+    if (input) input.value = "";
     showToast(t.success);
-
-    if (usernameInput) usernameInput.value = "";
 
   } catch (error) {
     console.error("Order error:", error);
     showToast(t.error);
 
   } finally {
-    if (checkoutButton) {
-      checkoutButton.disabled = false;
-      checkoutButton.textContent = t.checkoutButton;
+    if (button) {
+      button.disabled = false;
+      button.textContent = t.checkoutButton;
     }
   }
 }
 
-function bindEvents() {
+function initStore() {
   $("language")?.addEventListener("change", event => {
     changeLanguage(event.target.value);
   });
@@ -431,7 +368,6 @@ function bindEvents() {
   $("cartButton")?.addEventListener("click", openCart);
   $("closeCart")?.addEventListener("click", closeCart);
   $("backdrop")?.addEventListener("click", closeCart);
-
   $("checkoutButton")?.addEventListener("click", sendOrder);
 
   $("productGrid")?.addEventListener("click", event => {
@@ -446,49 +382,38 @@ function bindEvents() {
 
     if (minus) updateQuantity(minus.dataset.minus, -1);
     if (plus) updateQuantity(plus.dataset.plus, 1);
-    if (remove) removeFromCart(remove.dataset.remove);
+
+    if (remove) {
+      cart = cart.filter(item => item.id !== Number(remove.dataset.remove));
+      renderCart();
+    }
   });
 
-  document.querySelectorAll(".category-card[data-category]")
-    .forEach(button => {
-      button.addEventListener("click", () => {
-        currentCategory = button.dataset.category;
-        renderProducts();
-
-        document.querySelectorAll(".category-card")
-          .forEach(card => card.classList.remove("active"));
-
-        button.classList.add("active");
-      });
-    });
-
-  $("exploreButton")?.addEventListener("click", () => {
-    $("productGrid")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+  document.querySelectorAll(".category-card").forEach(button => {
+    button.addEventListener("click", () => {
+      currentCategory = button.dataset.category;
+      renderProducts();
     });
   });
 
-  const supportLink = $("supportLink");
-  if (supportLink) {
-    supportLink.href = `https://t.me/${BOT_USERNAME}?start=support`;
-    supportLink.target = "_blank";
-    supportLink.rel = "noopener noreferrer";
+  $("exploreButton")?.addEventListener("click", event => {
+    event.preventDefault();
+    $("products")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  const support = $("supportLink");
+  if (support) {
+    support.href = `https://t.me/${BOT_USERNAME}?start=support`;
   }
-}
-
-function initStore() {
-  bindEvents();
-
-  const disclaimer = document.createElement("p");
-  disclaimer.className = "store-disclaimer";
-  disclaimer.textContent = translations[currentLanguage].disclaimer;
-
-  $("productGrid")?.after(disclaimer);
 
   renderProducts();
   renderCart();
   changeLanguage("en");
+
+  const disclaimer = document.createElement("p");
+  disclaimer.className = "store-disclaimer";
+  disclaimer.textContent = translations.en.disclaimer;
+  $("productGrid")?.after(disclaimer);
 }
 
 document.addEventListener("DOMContentLoaded", initStore);
