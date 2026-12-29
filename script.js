@@ -1,6 +1,7 @@
 
  
-   
+ 
+  
 const products = [
   {
     id: 1,
@@ -30,6 +31,9 @@ const products = [
 
 const BOT_USERNAME = "VenmoStoreOfficialBot";
 
+const ORDER_API =
+  "https://wispy-resonance-8c0avenmo-orders.dymovillia.workers.dev/order";
+
 const translations = {
   en: {
     heroTitle: "Discover your next digital experience.",
@@ -48,11 +52,17 @@ const translations = {
     subtotalLabel: "Subtotal",
     checkoutButton: "Send order request",
     cartNote: "Payment and order confirmation are handled manually.",
+    telegramUsernameLabel: "Your Telegram username",
     add: "Add",
     empty: "Your cart is empty.",
     remove: "Remove",
     added: "Added to cart!",
-    demo: "Your cart is empty."
+    demo: "Your cart is empty.",
+    enterUsername: "Enter your Telegram username.",
+    invalidUsername: "Enter a valid Telegram username.",
+    sending: "Sending...",
+    success: "Your order has been sent!",
+    error: "Could not send your order. Please try again."
   },
 
   uk: {
@@ -72,11 +82,17 @@ const translations = {
     subtotalLabel: "Разом",
     checkoutButton: "Надіслати заявку",
     cartNote: "Оплата та підтвердження замовлення здійснюються вручну.",
+    telegramUsernameLabel: "Ваш Telegram username",
     add: "Додати",
     empty: "Ваш кошик порожній.",
     remove: "Видалити",
     added: "Додано до кошика!",
-    demo: "Ваш кошик порожній."
+    demo: "Ваш кошик порожній.",
+    enterUsername: "Введіть свій Telegram username.",
+    invalidUsername: "Введіть правильний Telegram username.",
+    sending: "Надсилання...",
+    success: "Вашу заявку надіслано!",
+    error: "Не вдалося надіслати заявку. Спробуйте ще раз."
   },
 
   ru: {
@@ -96,17 +112,24 @@ const translations = {
     subtotalLabel: "Итого",
     checkoutButton: "Отправить заявку",
     cartNote: "Оплата и подтверждение заказа выполняются вручную.",
+    telegramUsernameLabel: "Твой Telegram username",
     add: "Добавить",
     empty: "Корзина пока пустая.",
     remove: "Удалить",
     added: "Добавлено в корзину!",
-    demo: "Твоя корзина пока пустая."
+    demo: "Твоя корзина пока пустая.",
+    enterUsername: "Введи свой Telegram username.",
+    invalidUsername: "Введи правильный Telegram username.",
+    sending: "Отправка...",
+    success: "Заявка успешно отправлена!",
+    error: "Не удалось отправить заявку. Попробуй ещё раз."
   }
 };
 
 let cart = [];
 let currentLanguage = "en";
 let currentCategory = "all";
+let orderSending = false;
 
 const $ = id => document.getElementById(id);
 
@@ -116,7 +139,7 @@ function showToast(message) {
 
   setTimeout(() => {
     $("toast").classList.remove("show");
-  }, 2200);
+  }, 2500);
 }
 
 function renderProducts() {
@@ -192,6 +215,7 @@ function addToCart(id) {
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
+    if (existing.quantity >= 20) return;
     existing.quantity++;
   } else {
     cart.push({ ...product, quantity: 1 });
@@ -216,21 +240,70 @@ function closeCart() {
   $("backdrop").classList.remove("show");
 }
 
-function sendOrder() {
+async function sendOrder() {
+  const t = translations[currentLanguage];
+
+  if (orderSending) return;
+
   if (cart.length === 0) {
-    showToast(translations[currentLanguage].demo);
+    showToast(t.demo);
     return;
   }
 
-  const items = cart
-    .map(item => `${item.id}x${item.quantity}`)
-    .join("_");
+  const username = $("telegramUsername").value.trim();
 
-  const startPayload = `cart_${items}`;
-  const telegramUrl =
-    `https://t.me/${BOT_USERNAME}?start=${startPayload}`;
+  if (!username) {
+    showToast(t.enterUsername);
+    $("telegramUsername").focus();
+    return;
+  }
 
-  window.open(telegramUrl, "_blank");
+  if (!/^@?[A-Za-z0-9_]{5,32}$/.test(username)) {
+    showToast(t.invalidUsername);
+    $("telegramUsername").focus();
+    return;
+  }
+
+  orderSending = true;
+  $("checkoutButton").disabled = true;
+  $("checkoutButton").textContent = t.sending;
+
+  try {
+    const response = await fetch(ORDER_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        username,
+        items: cart.map(item => ({
+          id: item.id,
+          quantity: item.quantity
+        }))
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Order failed");
+    }
+
+    cart = [];
+    renderCart();
+    $("telegramUsername").value = "";
+
+    showToast(t.success);
+
+  } catch (error) {
+    console.error("Order error:", error);
+    showToast(t.error);
+
+  } finally {
+    orderSending = false;
+    $("checkoutButton").disabled = false;
+    $("checkoutButton").textContent = t.checkoutButton;
+  }
 }
 
 $("productGrid").addEventListener("click", event => {
@@ -269,8 +342,7 @@ document.querySelectorAll(".category-card").forEach(button => {
 $("checkoutButton").addEventListener("click", sendOrder);
 
 const supportLink = $("supportLink");
-supportLink.href =
-  `https://t.me/${BOT_USERNAME}?start=support`;
+supportLink.href = `https://t.me/${BOT_USERNAME}?start=support`;
 supportLink.target = "_blank";
 supportLink.rel = "noopener";
 
